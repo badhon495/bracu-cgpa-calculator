@@ -9,6 +9,9 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
 This is a modern, responsive CGPA calculator specifically designed for BRAC University students.
+
+<img src="screenshot.png" alt="The calculator with four grades filled in, showing a new CGPA of 3.48" width="800">
+
 </div>
 
 ## Features
