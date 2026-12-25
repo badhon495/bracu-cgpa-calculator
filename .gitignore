@@ -1,1 +1,3 @@
 .vscode
+# Student records must never be published
+*.pdf
