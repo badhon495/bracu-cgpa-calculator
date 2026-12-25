@@ -1,4 +1,4 @@
-// Other projects on badhon495.github.io share this cache storage, so only touch names with this prefix.
+// Other projects on the same domain share this cache storage, so only touch names with this prefix.
 const PREFIX = 'bracu-cgpa-';
 const CACHE = PREFIX + 'v2';
 const ASSETS = ['./', 'style.css', 'script.js', 'manifest.json', 'favicon.svg', 'fonts/anek-latin.woff2'];
