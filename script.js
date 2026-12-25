@@ -1,258 +1,279 @@
-// BRACU CGPA Calculator - Clean & Optimized
+const GRADES = [
+    ['A+', 4.0], ['A', 4.0], ['A-', 3.7], ['B+', 3.3], ['B', 3.0], ['B-', 2.7], ['C+', 2.3],
+    ['C', 2.0], ['C-', 1.7], ['D+', 1.3], ['D', 1.0], ['D-', 0.7], ['F', 0.0],
+];
+const MAX_COURSES = 10;
+const MAX_COURSE_CREDITS = 10;
+// Well above any degree, low enough to catch a typing slip.
+const MAX_PAST_CREDITS = 999;
+const STORAGE_KEY = 'bracu-cgpa-sheet';
 
-class CGPACalculator {
-    constructor() {
-        this.currentCgpaInput = document.getElementById('currentCgpa');
-        this.previousCreditsInput = document.getElementById('previousCredits');
-        this.numCoursesInput = document.getElementById('numCourses');
-        this.generateButton = document.getElementById('generateCoursesButton');
-        this.calculateButton = document.getElementById('calculateButton');
-        this.courseContainer = document.getElementById('courseInputsContainer');
-        this.semesterSection = document.getElementById('semesterCoursesSection');
-        this.resultDiv = document.getElementById('result');
-        this.errorDiv = document.getElementById('error-message');
-        this.loadingDiv = document.getElementById('loadingIndicator');
-        
-        this.initEventListeners();
-    }
-
-    initEventListeners() {
-        this.generateButton.addEventListener('click', () => this.generateCourseFields());
-        this.calculateButton.addEventListener('click', () => this.calculateNewCgpa());
-        this.addInputValidation();
-    }
-
-    addInputValidation() {
-        // Real-time validation for CGPA
-        this.currentCgpaInput.addEventListener('input', (e) => {
-            const value = parseFloat(e.target.value);
-            if (value > 4.0) {
-                e.target.style.borderColor = '#ed8796';
-                this.showError('CGPA cannot exceed 4.0');
-            } else {
-                e.target.style.borderColor = '#5b6078';
-                this.hideError();
-            }
-        });
-
-        // Real-time validation for credits
-        this.previousCreditsInput.addEventListener('input', (e) => {
-            const value = parseFloat(e.target.value);
-            if (value < 0) {
-                e.target.style.borderColor = '#ed8796';
-                this.showError('Credits cannot be negative');
-            } else {
-                e.target.style.borderColor = '#5b6078';
-                this.hideError();
-            }
-        });
-
-        // Real-time validation for number of courses
-        this.numCoursesInput.addEventListener('input', (e) => {
-            const value = parseInt(e.target.value);
-            if (value > 10) {
-                e.target.style.borderColor = '#ed8796';
-                this.showError('Maximum 10 courses allowed');
-            } else if (value < 1) {
-                e.target.style.borderColor = '#ed8796';
-                this.showError('At least 1 course required');
-            } else {
-                e.target.style.borderColor = '#5b6078';
-                this.hideError();
-            }
-        });
-    }
-
-    showLoading() {
-        this.loadingDiv.style.display = 'block';
-        this.errorDiv.style.display = 'none';
-    }
-
-    hideLoading() {
-        this.loadingDiv.style.display = 'none';
-    }
-
-    showError(message) {
-        this.errorDiv.textContent = message;
-        this.errorDiv.style.display = 'block';
-        this.hideLoading();
-    }
-
-    hideError() {
-        this.errorDiv.style.display = 'none';
-    }
-
-    generateCourseFields() {
-        const numCourses = parseInt(this.numCoursesInput.value);
-        
-        if (isNaN(numCourses) || numCourses <= 0) {
-            this.showError('Please enter a valid number of courses');
-            return;
-        }
-
-        if (numCourses > 10) {
-            this.showError('Maximum 10 courses allowed');
-            return;
-        }
-
-        this.showLoading();
-        this.hideError();
-
-        // Add a small delay to show loading animation
-        setTimeout(() => {
-            this.courseContainer.innerHTML = '';
-            
-            for (let i = 1; i <= numCourses; i++) {
-                const courseRow = this.createCourseRow(i);
-                this.courseContainer.appendChild(courseRow);
-            }
-
-            this.semesterSection.style.display = 'block';
-            this.hideLoading();
-            
-            // Smooth scroll to new section
-            this.semesterSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 300);
-    }
-
-    createCourseRow(index) {
-        const row = document.createElement('div');
-        row.className = 'course-row';
-        row.innerHTML = `
-            <label for="course-${index}">Course ${index}</label>
-            <input type="number" id="course-credit-${index}" class="course-credit" placeholder="3" value="3" min="1" max="6">
-            <select id="course-grade-${index}" class="course-grade">
-                <option value="">Select Grade</option>
-                <option value="4.0">A (4.0)</option>
-                <option value="3.7">A- (3.7)</option>
-                <option value="3.3">B+ (3.3)</option>
-                <option value="3.0">B (3.0)</option>
-                <option value="2.7">B- (2.7)</option>
-                <option value="2.3">C+ (2.3)</option>
-                <option value="2.0">C (2.0)</option>
-                <option value="1.7">C- (1.7)</option>
-                <option value="1.3">D+ (1.3)</option>
-                <option value="1.0">D (1.0)</option>
-                <option value="0.7">D- (0.7)</option>
-                <option value="0.0">F (0.0)</option>
-            </select>
-        `;
-        
-        return row;
-    }
-
-    calculateNewCgpa() {
-        const currentCgpa = parseFloat(this.currentCgpaInput.value);
-        const previousCredits = parseFloat(this.previousCreditsInput.value);
-        const numCourses = parseInt(this.numCoursesInput.value);
-
-        if (isNaN(currentCgpa) || currentCgpa < 0) {
-            this.showError('Please enter a valid current CGPA');
-            return;
-        }
-        if (currentCgpa > 4.0) {
-            this.showError('CGPA cannot exceed 4.0');
-            return;
-        }
-        if (isNaN(previousCredits) || previousCredits < 0) {
-            this.showError('Please enter valid previous credits');
-            return;
-        }
-        if (isNaN(numCourses) || numCourses < 0) {
-            this.showError('Please enter a valid number of courses');
-            return;
-        }
-
-        this.showLoading();
-        this.hideError();
-
-        // Add calculation delay for better UX
-        setTimeout(() => {
-            let previousTotalGradePoints = currentCgpa * previousCredits;
-            let semesterTotalCreditsThisSemester = 0;
-            let semesterGradePointsThisSemester = 0;
-
-            const generatedCourseCreditInputs = document.querySelectorAll('.course-credit');
-            if (generatedCourseCreditInputs.length !== numCourses && numCourses > 0) {
-                this.showError('Please generate course fields first');
-                return;
-            }
-
-            for (let i = 0; i < numCourses; i++) {
-                const creditInput = document.getElementById(`course-credit-${i + 1}`);
-                const gradeSelect = document.getElementById(`course-grade-${i + 1}`);
-                
-                const courseCredit = parseFloat(creditInput.value);
-                const courseGpa = parseFloat(gradeSelect.value);
-                
-                if (isNaN(courseCredit) || courseCredit <= 0) {
-                    this.showError(`Please enter valid credits for Course ${i + 1}`);
-                    return;
-                }
-                if (courseCredit > 6) {
-                    this.showError(`Course ${i + 1} credits cannot exceed 6`);
-                    return;
-                }
-                if (isNaN(courseGpa)) {
-                    this.showError(`Please select a grade for Course ${i + 1}`);
-                    return;
-                }
-
-                semesterTotalCreditsThisSemester += courseCredit;
-                semesterGradePointsThisSemester += courseGpa * courseCredit;
-            }
-
-            const finalTotalCredits = previousCredits + semesterTotalCreditsThisSemester;
-            const finalTotalGradePoints = previousTotalGradePoints + semesterGradePointsThisSemester;
-
-            let newCgpa;
-            if (finalTotalCredits === 0) {
-                if (finalTotalGradePoints === 0) {
-                    newCgpa = 0;
-                } else {
-                    this.showError('Invalid calculation: Grade points without credits');
-                    return;
-                }
-            } else {
-                newCgpa = finalTotalGradePoints / finalTotalCredits;
-            }
-            
-            this.hideLoading();
-            
-            // Display result
-            this.resultDiv.style.display = 'block';
-            this.resultDiv.innerHTML = `
-                <div style="font-size: 1.5rem; opacity: 0.8;">
-                    Your New CGPA is:
-                </div>
-                <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">
-                    ${this.roundToTwoDecimals(newCgpa)}
-                </div>
-                <div style="font-size: 0.9rem; opacity: 0.7;">
-                    Total Credits: ${finalTotalCredits} | Up to 3 digits: ${newCgpa.toFixed(3)}
-                </div>
-            `;
-            
-            // Scroll to result
-            this.resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 500);
-    }
-
-    // Round up value if third decimal digit is 5 or more
-    roundToTwoDecimals(value) {
-        const valueString = value.toFixed(3);
-        const thirdDecimal = parseInt(valueString.charAt(valueString.length - 1));
-        
-        if (thirdDecimal >= 5) {
-            const roundedUp = Math.ceil(value * 100) / 100;
-            return roundedUp.toFixed(2);
-        } else {
-            return value.toFixed(2);
-        }
-    }
+// The epsilon absorbs float error: 3.895 is stored as 3.89499999...
+function roundCgpa(value) {
+    return (Math.floor(value * 100 + 0.5 + 1e-9) / 100).toFixed(2);
 }
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-    new CGPACalculator();
-});
+// Cut, not rounded, so the third digit shown is the one the rounding rule looks at.
+function threeDecimals(value) {
+    return (Math.floor(value * 1000 + 1e-6) / 1000).toFixed(3);
+}
+
+function totals(courses) {
+    const credits = courses.reduce((sum, c) => sum + c.credits, 0);
+    const points = courses.reduce((sum, c) => sum + c.credits * c.points, 0);
+    return { credits, gpa: credits ? points / credits : null };
+}
+
+function creditCount(credits) {
+    return `${Number(credits.toFixed(2))} ${credits === 1 ? 'credit' : 'credits'}`;
+}
+
+// The lowest semester GPA that brings the rounded CGPA up to the target. Above 4 is out of reach, 0 or less is certain.
+function neededGpa(target, cgpa, pastCredits, credits) {
+    const lowest = Math.ceil(target * 100 - 1e-9) / 100 - 0.005;
+    const needed = (lowest * (pastCredits + credits) - cgpa * pastCredits) / credits;
+    return Math.ceil(needed * 100 - 1e-6) / 100;
+}
+
+// Blank is null, anything that is not a plain number is NaN.
+function parseNumber(text) {
+    const trimmed = text.trim()
+        // Some phone keypads type Bangla digits, or offer only a comma for the decimal point.
+        .replace(/[\u09E6-\u09EF]/g, (digit) => digit.charCodeAt(0) - 0x09E6)
+        // At most two digits after it: 1,000 is a thousand, not 1.
+        .replace(/^(\d*),(\d{0,2})$/, '$1.$2');
+    if (trimmed === '') return null;
+    return /^(\d+\.?\d*|\.\d+)$/.test(trimmed) ? Number(trimmed) : NaN;
+}
+
+function init() {
+    const $ = (id) => document.getElementById(id);
+    const form = $('calculator');
+    const cgpaInput = $('currentCgpa');
+    const creditsInput = $('previousCredits');
+    const countSelect = $('numCourses');
+    const targetInput = $('targetCgpa');
+    const undoButton = $('undo');
+
+    const rows = Array.from({ length: MAX_COURSES }, (_, i) => {
+        const n = i + 1;
+        const row = document.createElement('div');
+        row.className = 'course';
+        row.innerHTML = `
+            <span class="course-name">Course ${n}</span>
+            <label class="course-credit">
+                <span>Credits</span>
+                <input type="text" inputmode="decimal" enterkeyhint="done" value="3"
+                    aria-label="Course ${n} credits" aria-describedby="credit-error-${n}">
+            </label>
+            <select class="grade-select" aria-label="Course ${n} grade">
+                <option value="">Grade</option>
+                ${GRADES.map(([letter, points], g) =>
+                    `<option value="${g}">${letter.replace('-', '\u2212')} (${points.toFixed(1)})</option>`).join('')}
+            </select>
+            <div class="bubbles" role="radiogroup" aria-label="Course ${n} grade">
+                ${GRADES.map(([letter, points]) => `
+                <label class="bubble">
+                    <input type="radio" name="grade-${n}" value="${points}"
+                        aria-label="${letter.replace('-', ' minus').replace('+', ' plus')}, ${points.toFixed(1)} points">
+                    <span aria-hidden="true">${letter.replace('-', '\u2212')}</span>
+                    <small aria-hidden="true">${points.toFixed(1)}</small>
+                </label>`).join('')}
+            </div>
+            <p class="error" id="credit-error-${n}"></p>`;
+        return row;
+    });
+    $('courses').append(...rows);
+
+    // Phones show a dropdown in place of the bubbles. The bubbles hold the grade, and update() copies it back.
+    $('courses').addEventListener('input', ({ target }) => {
+        if (!target.matches('.grade-select')) return;
+        target.closest('.course').querySelectorAll('input[type="radio"]').forEach((radio, g) => {
+            radio.checked = target.value === String(g);
+        });
+    });
+
+    // Radios cannot be unticked, so choosing the filled grade again clears it.
+    // update() records each row's grade, and runs after this click handler.
+    const filled = new Map();
+    $('courses').addEventListener('click', ({ target, detail }) => {
+        // detail is 2 on the second half of a double-click, which must not undo the first.
+        if (target.type !== 'radio' || detail > 1) return;
+        if (filled.get(target.closest('.course')) !== target) return;
+        target.checked = false;
+        update();
+    });
+    // Browsers send no click for Space on a radio that is already chosen.
+    $('courses').addEventListener('keydown', (e) => {
+        if (e.key !== ' ' || e.target.type !== 'radio') return;
+        if (!e.target.checked && !e.repeat) return;
+        e.preventDefault();
+        // A held key repeats, which would fill the grade straight back in.
+        if (!e.repeat) e.target.click();
+    });
+
+    // Changing 3 credits to 4 takes one key, not a delete first.
+    $('courses').addEventListener('focusin', ({ target }) => {
+        if (target.type === 'text') target.select();
+    });
+    // The keyboard's Next and Done keys. The form has no submit button, so Enter does nothing by itself.
+    form.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || e.target.type !== 'text') return;
+        e.preventDefault();
+        if (e.target === cgpaInput) creditsInput.focus();
+        else e.target.blur();
+    });
+
+    // Phones drop background tabs, such as while the student looks at the grade sheet in another app.
+    // sessionStorage lasts as long as the tab, so nothing is left behind on a shared device.
+    const fields = [...form.querySelectorAll('input, select')];
+    const snapshot = () => JSON.stringify(fields.map((f) => (f.type === 'radio' ? f.checked : f.value)));
+    const blankSheet = snapshot();
+    function fill(json) {
+        const values = JSON.parse(json);
+        if (values?.length !== fields.length) return;
+        fields.forEach((f, i) => { f[f.type === 'radio' ? 'checked' : 'value'] = values[i]; });
+    }
+    function save() {
+        try { sessionStorage.setItem(STORAGE_KEY, snapshot()); } catch { /* storage is off */ }
+    }
+    function restore() {
+        try { fill(sessionStorage.getItem(STORAGE_KEY)); } catch { /* storage is off, or holds something else */ }
+    }
+
+    function setError(input, errorElement, message) {
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+        // Unchanged text is left alone so screen readers do not repeat it.
+        if (errorElement.textContent !== message) errorElement.textContent = message;
+        return Boolean(message);
+    }
+
+    function showResult(value, status) {
+        const digits = value === null ? ['', '', ''] : value.replace('.', '').split('');
+        $('digits').querySelectorAll('b').forEach((cell, i) => { cell.textContent = digits[i]; });
+        const spoken = value === null ? '' : `New CGPA ${value}. `;
+        if ($('spoken').textContent !== spoken) $('spoken').textContent = spoken;
+        if ($('note').textContent !== status) $('note').textContent = status;
+    }
+
+    function showTarget(cgpa, pastCredits, count, invalid) {
+        const target = parseNumber(targetInput.value);
+        const badTarget = setError(targetInput, $('target-error'),
+            target !== null && !(target <= 4) ? 'Enter a CGPA from 0 to 4, such as 3.50.' : '');
+        const credits = rows.slice(0, count)
+            .reduce((sum, row) => sum + (parseNumber(row.querySelector('.course-credit input').value) ?? 0), 0);
+
+        let message;
+        let reach = '';
+        if (target === null || badTarget) message = '';
+        else if (invalid) message = 'Fix the field marked in the sheet.';
+        else if (pastCredits === null || (pastCredits > 0 && cgpa === null)) {
+            message = 'Enter your current CGPA and credits earned first.';
+        } else if (!credits) message = 'Courses with 0 credits do not change your CGPA.';
+        else {
+            const needed = neededGpa(target, cgpa ?? 0, pastCredits, credits);
+            const best = totals([{ credits: pastCredits, points: cgpa ?? 0 }, { credits, points: 4 }]).gpa;
+            reach = needed > 4 ? 'no' : 'yes';
+            if (needed > 4) {
+                message = `Out of reach this semester. A 4.00 over ${creditCount(credits)} brings you to ${roundCgpa(best)}.`;
+            } else if (needed <= 0) message = 'You will have it after this semester, whatever your grades.';
+            else message = `You need a semester GPA of at least ${needed.toFixed(2)} over ${creditCount(credits)}.`;
+        }
+        $('target-result').dataset.reach = reach;
+        if ($('target-result').textContent !== message) $('target-result').textContent = message;
+    }
+
+    function update() {
+        save();
+        const count = Number(countSelect.value);
+        $('add').hidden = count === MAX_COURSES;
+        rows.forEach((row, i) => { row.hidden = i >= count; });
+
+        const cgpa = parseNumber(cgpaInput.value);
+        const credits = parseNumber(creditsInput.value);
+        let invalid = setError(cgpaInput, $('cgpa-error'),
+            cgpa !== null && !(cgpa <= 4) ? 'Enter a CGPA from 0 to 4, such as 3.25.' : '');
+        invalid = setError(creditsInput, $('credits-error'),
+            credits !== null && !(credits <= MAX_PAST_CREDITS)
+                ? `Enter credits from 0 to ${MAX_PAST_CREDITS}, such as 45.` : '') || invalid;
+
+        const graded = [];
+        rows.slice(0, count).forEach((row) => {
+            const input = row.querySelector('.course-credit input');
+            const courseCredits = parseNumber(input.value);
+            const radios = [...row.querySelectorAll('input[type="radio"]')];
+            const picked = radios.find((radio) => radio.checked);
+            row.querySelector('.grade-select').value = picked ? radios.indexOf(picked) : '';
+            filled.set(row, picked);
+            // Blank credits only matter once the course has a grade.
+            // 0 is real: ENG091 is graded but carries no credit.
+            const valid = courseCredits === null ? !picked : courseCredits <= MAX_COURSE_CREDITS;
+            invalid = setError(input, row.querySelector('.error'),
+                valid ? '' : `Enter credits from 0 to ${MAX_COURSE_CREDITS}.`) || invalid;
+            if (picked) graded.push({ credits: courseCredits, points: Number(picked.value) });
+        });
+
+        showTarget(cgpa, credits, count, invalid);
+
+        if (invalid) return showResult(null, 'Fix the field marked in the sheet.');
+        if (!graded.length) return showResult(null, 'Fill in a grade to see your new CGPA.');
+
+        const semester = totals(graded);
+        const notes = [semester.credits
+            ? `Semester GPA ${roundCgpa(semester.gpa)}.`
+            : 'Courses with 0 credits do not change your CGPA.'];
+        if (graded.length < count) notes.push(`Counting ${graded.length} of ${count} courses.`);
+
+        if (credits === null || (credits > 0 && cgpa === null)) {
+            notes.push(credits === null
+                ? 'Enter your credits earned, or 0 in your first semester.'
+                : 'Enter your current CGPA.');
+            return showResult(null, notes.join(' '));
+        }
+
+        const overall = totals([...graded, { credits, points: cgpa ?? 0 }]);
+        if (!overall.credits) return showResult(null, notes.join(' '));
+        notes.unshift(`${threeDecimals(overall.gpa)} before rounding, over ${creditCount(overall.credits)}.`);
+        showResult(roundCgpa(overall.gpa), notes.join(' '));
+    }
+
+    form.addEventListener('input', () => {
+        undoButton.hidden = true;
+        update();
+    });
+    $('add').addEventListener('click', ({ currentTarget }) => {
+        const before = currentTarget.getBoundingClientRect().top;
+        countSelect.value = Number(countSelect.value) + 1;
+        undoButton.hidden = true;
+        update();
+        // Keep the button under the finger, or a second quick tap lands on the new course.
+        if (!currentTarget.hidden) window.scrollBy(0, currentTarget.getBoundingClientRect().top - before);
+    });
+    let cleared;
+    undoButton.addEventListener('click', () => {
+        fill(cleared);
+        undoButton.hidden = true;
+        update();
+        form.querySelector('[type="reset"]').focus();
+    });
+    // Fields still hold their old values while the reset event runs.
+    form.addEventListener('reset', () => {
+        // Clearing a blank sheet must not replace what Undo brings back.
+        if (snapshot() !== blankSheet) {
+            cleared = snapshot();
+            undoButton.hidden = false;
+        }
+        filled.clear();
+        setTimeout(update);
+    });
+    // Browsers can restore typed values when the user comes back to the page.
+    window.addEventListener('pageshow', update);
+    restore();
+    update();
+}
+
+if (typeof document === 'undefined') {
+    module.exports = { GRADES, MAX_COURSES, roundCgpa, threeDecimals, totals, neededGpa, parseNumber };
+} else {
+    init();
+}

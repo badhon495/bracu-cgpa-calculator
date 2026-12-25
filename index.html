@@ -3,276 +3,164 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BRACU CGPA Calculator</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='65%25' font-size='70' text-anchor='middle' fill='%238dd3e3' font-family='sans-serif' font-weight='bold'%3ECG%3C/text%3E%3C/svg%3E"
-    />
+    <title>BRACU CGPA Calculator – Fast &amp; Ad-Free Grade Calculator</title>
+    <meta name="description" content="Free BRACU CGPA calculator for BRAC University students. Calculate your GPA, semester grades, and academic performance easily." />
 
-    <!-- Critical CSS to prevent FOUC -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#d3dbf3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10142b" media="(prefers-color-scheme: dark)" />
 
-      body {
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-          Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        background: #24273a;
-        min-height: 100vh;
-        color: #cad3f5;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
+    <!-- Favicon. Browsers keep icons for days, so raise ?v= when the logo changes -->
+    <link rel="icon" type="image/png" href="favicon-32x32.png?v=2" sizes="32x32">
+    <link rel="icon" type="image/png" href="favicon-16x16.png?v=2" sizes="16x16">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 
-      body.loaded {
-        opacity: 1;
-      }
-
-      .initial-loader {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: #24273a;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        color: #cad3f5;
-      }
-
-      .initial-loader.hidden {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-      }
-
-      .loader-content {
-        text-align: center;
-      }
-
-      .loader-spinner {
-        width: 40px;
-        height: 40px;
-        border: 4px solid rgba(202, 211, 245, 0.3);
-        border-left: 4px solid #cad3f5;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin: 1rem auto;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-    </style>
-
-    <!-- Preload fonts for better performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Custom Styles -->
+    <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <!-- Render-blocking so the course rows are there at first paint and nothing jumps -->
+    <script defer blocking="render" src="script.js"></script>
   </head>
   <body>
-    <!-- Initial loading screen to prevent FOUC -->
-    <div class="initial-loader" id="initialLoader">
-      <div class="loader-content">
-        <h1>BRACU CGPA Calculator</h1>
-        <div class="loader-spinner"></div>
-        <p>Loading your CGPA calculator...</p>
-      </div>
-    </div>
-
-    <!-- Main Container -->
-    <div class="container">
-      <!-- Header Section -->
-      <header class="header">
-        <h1>BRACU CGPA Calculator</h1>
-        <p>Don't worry, everything will be fine!</p>
-        <div style="margin-top: 1.5rem">
-          <button
-            onclick="window.open('https://badhon495.github.io/should-i-retake/', '_blank')"
-            class="simple-calculator-btn"
-          >
-            Extended Version
-          </button>
-        </div>
+    <div class="page">
+      <header>
+        <h1><img src="favicon.svg" alt="" width="64" height="64" />BRACU CGPA Calculator</h1>
+        <p class="tagline">Don't worry, everything will be fine!</p>
+        <p class="retake">
+          Retaking or repeating a course? Use the
+          <a href="https://badhon495.github.io/should-i-retake/" target="_blank" rel="noopener">Extended CGPA Calculator</a>.
+        </p>
       </header>
 
-      <!-- Calculator Card -->
-      <div class="calculator-card">
-        <div class="calculator-container">
-          <!-- Current Academic Information -->
-          <div class="input-section">
-            <h2>Current Academic Status</h2>
-
-            <div class="form-group">
-              <label for="currentCgpa">Current CGPA</label>
-              <input
-                type="number"
-                id="currentCgpa"
-                placeholder="e.g. 3.25"
-                min="0"
-                max="4"
-                step="0.01"
-              />
+      <main>
+        <form id="calculator" class="calculator" autocomplete="off">
+          <div class="sheet">
+            <h2>Before this semester</h2>
+            <div class="so-far">
+              <div class="field">
+                <label for="currentCgpa">Current CGPA</label>
+                <input type="text" inputmode="decimal" id="currentCgpa" enterkeyhint="next" aria-describedby="cgpa-error" />
+                <p class="error" id="cgpa-error"></p>
+              </div>
+              <div class="field">
+                <label for="previousCredits">Credits earned</label>
+                <input type="text" inputmode="decimal" id="previousCredits" enterkeyhint="done" aria-describedby="credits-error credits-help" />
+                <p class="error" id="credits-error"></p>
+              </div>
+              <p class="help" id="credits-help">Credits earned is beside "Cumulative" on your grade sheet. If you have an F you have not retaken, add the credits of that course.</p>
             </div>
 
-            <div class="form-group">
-              <label for="previousCredits"
-                >Total Credits Completed (before this semester)</label
-              >
-              <input
-                type="number"
-                id="previousCredits"
-                placeholder="e.g. 12"
-                min="0"
-              />
+            <div class="semester-head">
+              <h2>This semester</h2>
+              <label>
+                Courses
+                <select id="numCourses">
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option selected>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option>9</option>
+                  <option>10</option>
+                </select>
+              </label>
             </div>
 
-            <div class="form-group">
-              <label for="numCourses">Number of Courses This Semester</label>
-              <input
-                type="number"
-                id="numCourses"
-                placeholder="e.g. 4"
-                min="0"
-              />
-              <small
-                style="
-                  color: rgba(255, 255, 255, 0.6);
-                  font-size: 0.8rem;
-                  margin-top: 0.5rem;
-                  display: block;
-                "
-              >
-                💡 Course credits will be auto-filled with 3, but you can edit
-                them
-              </small>
+            <div class="points-key" aria-hidden="true">
+              <span></span>
+              <span>Credits</span>
+              <span class="grade-head">Grade</span>
+              <div class="bubbles">
+                <span>4.0</span><span>4.0</span><span>3.7</span><span>3.3</span><span>3.0</span><span>2.7</span><span>2.3</span>
+                <span>2.0</span><span>1.7</span><span>1.3</span><span>1.0</span><span>0.7</span><span>0.0</span>
+              </div>
+            </div>
+            <div id="courses"></div>
+            <noscript><p class="error">Turn on JavaScript to use the calculator.</p></noscript>
+
+            <p class="hint">Filled the wrong grade? Choose it again to clear it.</p>
+            <div class="actions">
+              <button type="button" class="add" id="add">Add a course</button>
+              <button type="button" class="clear" id="undo" hidden>Undo</button>
+              <button type="reset" class="clear">Clear the sheet</button>
             </div>
 
-            <button id="generateCoursesButton" class="generate-btn">
-              Generate Course Fields
-            </button>
+            <section class="target" aria-labelledby="target-heading">
+              <h2 id="target-heading">Reach a target</h2>
+              <div class="field">
+                <label for="targetCgpa">Target CGPA</label>
+                <input type="text" inputmode="decimal" id="targetCgpa" enterkeyhint="done" aria-describedby="target-error" />
+                <p class="error" id="target-error"></p>
+              </div>
+              <p id="target-result" role="status"></p>
+            </section>
           </div>
 
-          <!-- Loading Indicator -->
-          <div
-            id="loadingIndicator"
-            class="loading-section"
-            style="display: none"
-          >
-            <div class="loading-content">
-              <div class="spinner"></div>
-              Processing your courses...
-            </div>
-          </div>
+          <section class="result" aria-labelledby="result-heading">
+            <h2 id="result-heading">New CGPA</h2>
+            <div class="digits" id="digits" aria-hidden="true"><b></b>.<b></b><b></b></div>
+            <p id="status" role="status"><span id="spoken" class="visually-hidden"></span><span id="note">Fill in a grade to see your new CGPA.</span></p>
+          </section>
+        </form>
 
-          <!-- Semester Courses -->
-          <div
-            class="input-section"
-            id="semesterCoursesSection"
-            style="display: none"
-          >
-            <h2>Semester Courses</h2>
-            <div id="courseInputsContainer"></div>
-            <button id="calculateButton" class="calculate-btn">
-              Calculate New CGPA
-            </button>
-          </div>
-
-          <div id="result" class="result-section" style="display: none"></div>
-          <div
-            id="error-message"
-            class="error-message"
-            style="display: none"
-          ></div>
+        <div class="notes">
+          <section>
+            <h2>How BRACU rounds your CGPA</h2>
+            <p>
+              If the third decimal digit is 5 or more, the CGPA is rounded up. 3.895 becomes 3.90, and 3.894 stays 3.89.
+            </p>
+            <p>
+              The CGPA on your grade sheet is already rounded, so the result here can be 0.01 off.
+            </p>
+          </section>
+          <section>
+            <h2>BRAC University grade points</h2>
+            <ul class="scale">
+              <li><b>A+</b> 4.0</li>
+              <li><b>A</b> 4.0</li>
+              <li><b>A&minus;</b> 3.7</li>
+              <li><b>B+</b> 3.3</li>
+              <li><b>B</b> 3.0</li>
+              <li><b>B&minus;</b> 2.7</li>
+              <li><b>C+</b> 2.3</li>
+              <li><b>C</b> 2.0</li>
+              <li><b>C&minus;</b> 1.7</li>
+              <li><b>D+</b> 1.3</li>
+              <li><b>D</b> 1.0</li>
+              <li><b>D&minus;</b> 0.7</li>
+              <li><b>F</b> 0.0</li>
+            </ul>
+          </section>
+          <section>
+            <h2>How to calculate CGPA</h2>
+            <p>
+              Multiply each course's credits by its grade points and add them up. Add your current CGPA times your
+              credits earned, then divide by all the credits together. An F counts as 0 points, but its credits still
+              count. Most courses are 3 credits. If your thesis or project is 4, change the number beside that course.
+            </p>
+          </section>
         </div>
+      </main>
 
-        <!-- How to Use Section -->
-        <div class="how-to-use-card">
-          <h2>How to Use?</h2>
-          <div class="steps-container">
-            <div class="step">
-              <span class="step-number">1</span>
-              <div class="step-content">
-                <p>
-                  You can edit the amount of credits for a course. If your
-                  thesis is worth 4 credits, then edit the credit field of that
-                  course and change it to 4.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-number">2</span>
-              <div class="step-content">
-                <p>
-                  The CGPA gets rounded up if the value of the third decimal
-                  digit is 5 or more. For example, if you got 3.895, then the
-                  system will show it as 3.90.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-number">3</span>
-              <div class="step-content">
-                <p>
-                  Contribute to the project if you can! Your improvements and
-                  suggestions are always welcome. Visit the
-                  <a
-                    href="https://github.com/badhon495/BRACU-CGPA-Calculator"
-                    target="_blank"
-                    >GitHub repository</a
-                  >
-                  to contribute.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <footer>
+        <p>
+          Found a mistake? Fix it or report it on
+          <a href="https://github.com/badhon495/bracu-cgpa-calculator" target="_blank" rel="noopener">GitHub</a>.
+        </p>
+      </footer>
     </div>
 
-    <script src="script.js"></script>
-
-    <!-- Loading state management -->
     <script>
-      function hideLoader() {
-        const loader = document.getElementById("initialLoader");
-        const body = document.body;
-
-        if (loader && body) {
-          loader.classList.add("hidden");
-          body.classList.add("loaded");
-        }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js');
+        });
       }
-
-      // Hide loader when DOM is ready
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () =>
-          setTimeout(hideLoader, 100)
-        );
-      } else {
-        setTimeout(hideLoader, 100);
-      }
-
-      // Fallback
-      window.addEventListener("load", hideLoader);
-      setTimeout(hideLoader, 2000);
     </script>
   </body>
 </html>

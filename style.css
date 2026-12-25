@@ -1,446 +1,738 @@
-/* BRACU CGPA Calculator - Clean & Optimized */
+/* The page is an OMR answer sheet: everything printed is blue, everything the student fills in is black.
+   Both are the colours of the BRAC University logo. */
 
-/* Reset and base styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
+@font-face {
+    font-family: 'Anek Latin';
+    src: url('fonts/anek-latin.woff2') format('woff2');
+    font-weight: 400 750;
     font-display: swap;
 }
 
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: #24273a;
-    min-height: 100vh;
-    line-height: 1.6;
-    color: #cad3f5;
+/* Arial scaled to Anek Latin's width, so lines do not rewrap when the font arrives */
+@font-face {
+    font-family: 'Anek Fallback';
+    src: local('Arial'), local('Liberation Sans'), local('Roboto');
+    size-adjust: 93.8%;
 }
 
-/* Container */
-.container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
+@font-face {
+    font-family: 'Anek Fallback';
+    font-weight: 600 750;
+    src: local('Arial Bold'), local('Liberation Sans Bold'), local('Roboto Bold');
+    size-adjust: 86.3%;
 }
 
-/* Header */
-.header {
-    text-align: center;
-    margin-bottom: 3rem;
-    color: #cad3f5;
+:root {
+    color-scheme: light dark;
+    --desk: #d3dbf3;
+    --paper: #fdfdff;
+    --band: #e9edfa;
+    --print: #273992;
+    --print-line: #6377c2;
+    --ink: #000;
+    --on-ink: #fff;
+    --text: #15182b;
+    --error: #b3261e;
+    --good: #17693a;
 }
 
-.header h1 {
-    font-size: 3.5rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, #f5bde6, #8bd5ca, #8aadf4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+/* Not on paper, which is always white */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --desk: #10142b;
+        --paper: #1a2044;
+        --band: #262e5c;
+        --print: #b0bdf7;
+        --print-line: #7486d6;
+        --ink: #fff;
+        --on-ink: #10142b;
+        --text: #e6e9f7;
+        --error: #ff9d94;
+        --good: #7fdca4;
+    }
 }
 
-.header p {
-    font-size: 1.25rem;
-    opacity: 0.9;
-    font-weight: 300;
-    margin-bottom: 1.5rem;
-}
-
-/* Simple Calculator Button */
-.simple-calculator-btn {
-    background: linear-gradient(135deg, #7dc4e4, #91d7e3);
-    color: #1e2030;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    border-radius: 12px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 15px rgba(125, 196, 228, 0.3);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.simple-calculator-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(125, 196, 228, 0.4);
-}
-
-/* Main calculator card */
-.calculator-card {
-    background: #1e2030;
-    border-radius: 24px;
-    padding: 4rem 3rem;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-    margin-bottom: 2rem;
-    border: 1px solid #363a4f;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.calculator-container {
-    margin-bottom: 3rem;
-}
-
-/* Input sections */
-.input-section {
-    background: #181926;
-    border-radius: 16px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border: 1px solid #363a4f;
-}
-
-.input-section h2 {
-    color: #8aadf4;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
-
-/* Form groups */
-.form-group {
-    margin-bottom: 1.5rem;
-}
-
-.form-group label {
-    display: block;
-    color: #b8c0e0;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 0.5rem;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 1rem 1.5rem;
-    border: 2px solid #5b6078;
-    border-radius: 12px;
-    background: #181926;
-    color: #cad3f5;
-    font-size: 1rem;
-    font-weight: 500;
-    transition: border-color 0.2s ease;
-    font-family: inherit;
-}
-
-.form-group input:focus {
-    outline: none;
-    border-color: #8aadf4;
-    background: #1e2030;
-}
-
-.form-group input:hover {
-    border-color: #6e738d;
-}
-
-/* Remove number input spinners */
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
+* {
+    box-sizing: border-box;
     margin: 0;
 }
 
-input[type="number"] {
-    -moz-appearance: textfield;
-    appearance: textfield;
+[hidden] {
+    display: none !important;
 }
 
-/* Buttons */
-.generate-btn, .calculate-btn {
-    background: linear-gradient(135deg, #8aadf4, #c6a0f6);
-    color: #1e2030;
-    border: none;
-    padding: 1rem 2rem;
-    border-radius: 12px;
-    font-size: 1.1rem;
+html {
+    scroll-padding-block: 1rem 8rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--desk);
+    color: var(--text);
+    font: 400 1.0625rem/1.5 'Anek Latin', 'Anek Fallback', system-ui, sans-serif;
+}
+
+.page {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--ink);
+    color: var(--on-ink);
+}
+
+header {
+    margin-bottom: 1.75rem;
+}
+
+h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--print);
+    font-size: clamp(1.5rem, 0.6rem + 4.6vw, 3.5rem);
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+h1 img {
+    width: 0.95em;
+    height: 0.95em;
+}
+
+.tagline {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.retake {
+    margin-top: 0.25rem;
+}
+
+h2 {
+    color: var(--print);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Quick taps must not zoom the page */
+button,
+.bubble {
+    touch-action: manipulation;
+}
+
+/* Sheet */
+.sheet {
+    background: var(--paper);
+    border: 2px solid var(--print-line);
+    padding: 1.25rem 1rem;
+}
+
+.so-far {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+    margin: 0.75rem 0 1.5rem;
+}
+
+.field label {
+    display: block;
     font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 4px 15px rgba(138, 173, 244, 0.3);
+}
+
+input[type='text'],
+select {
+    height: 2.75rem;
+    border: 2px solid var(--print-line);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 1.25rem/1 'Anek Latin', 'Anek Fallback', system-ui, sans-serif;
+    font-feature-settings: 'tnum';
+}
+
+input[type='text'] {
     width: 100%;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    padding: 0 0.75rem;
 }
 
-.generate-btn:hover, .calculate-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(138, 173, 244, 0.4);
+select {
+    padding: 0 0.5rem;
+    cursor: pointer;
 }
 
-/* Course rows */
-.course-row {
+input[aria-invalid='true'] {
+    border: 3px solid var(--error);
+}
+
+.error {
+    color: var(--error);
+    font-weight: 600;
+}
+
+.help {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    grid-column: 1 / -1;
+}
+
+.error:empty {
+    display: none;
+}
+
+.semester-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    padding: 1rem;
-    background: #1e2030;
-    border: 1px solid #363a4f;
-    border-radius: 12px;
-    transition: transform 0.2s ease;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
 }
 
-.course-row:hover {
-    transform: translateY(-2px);
-}
-
-.course-row label {
-    color: #8aadf4;
+.semester-head label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: 600;
-    margin: 0;
-    min-width: 120px;
 }
 
-.course-row input,
-.course-row select {
+.course {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-inline: -1rem;
     padding: 0.75rem 1rem;
-    border: 2px solid #5b6078;
-    border-radius: 8px;
-    background: #181926;
-    color: #cad3f5;
-    font-size: 1rem;
-    transition: border-color 0.2s ease;
 }
 
-.course-row input:focus,
-.course-row select:focus {
-    outline: none;
-    border-color: #8aadf4;
-    background: #1e2030;
+.course:nth-child(odd) {
+    background: var(--band);
 }
 
-.course-row select {
+.course-name {
+    font-weight: 600;
+}
+
+.course-credit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.course-credit input[type='text'] {
+    width: 3.5rem;
+    padding: 0;
+    text-align: center;
+}
+
+.bubbles {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 0.25rem;
+    justify-items: center;
+}
+
+.course .error {
+    grid-column: 1 / -1;
+}
+
+.bubble {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 3rem;
     cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cad3f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1rem;
-    padding-right: 2.5rem;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Loading section */
-.loading-section {
-    text-align: center;
-    margin: 2rem 0;
-    padding: 2rem;
-    background: #181926;
-    border-radius: 12px;
-    border: 1px solid #363a4f;
+.bubble input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
 }
 
-.loading-content {
-    display: inline-flex;
-    align-items: center;
-    color: #cad3f5;
-    font-weight: 600;
-    gap: 0.75rem;
-}
-
-.spinner {
-    width: 24px;
-    height: 24px;
-    border: 3px solid #5b6078;
-    border-top: 3px solid #8aadf4;
+.bubble span {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 2px solid var(--print-line);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    background: var(--paper);
+    color: var(--print);
+    font-weight: 600;
+    print-color-adjust: exact;
 }
 
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* Result section */
-.result-section {
-    background: linear-gradient(135deg, #a6da95, #94e2d5);
-    color: #1e2030;
-    padding: 2rem;
-    border-radius: 16px;
+.bubble small {
+    color: var(--print);
+    font-size: 0.875rem;
+    line-height: 1.3;
     text-align: center;
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-top: 2rem;
-    box-shadow: 0 8px 25px rgba(166, 218, 149, 0.3);
+    font-feature-settings: 'tnum';
 }
 
-/* Error message */
-.error-message {
-    background: rgba(237, 135, 150, 0.1);
-    border: 1px solid rgba(237, 135, 150, 0.3);
-    color: #ed8796;
-    padding: 1rem 1.5rem;
-    border-radius: 12px;
-    text-align: center;
-    font-weight: 600;
-    margin-top: 2rem;
-}
-
-/* How to Use Section */
-.how-to-use-card {
-    background: #1e2030;
-    border-radius: 16px;
-    padding: 2rem;
-    border: 1px solid #363a4f;
-    margin-top: 2rem;
-}
-
-.how-to-use-card h2 {
-    color: #f5bde6;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
-
-.steps-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.step {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.5rem;
-    background: #181926;
-    border: 1px solid #363a4f;
-    border-radius: 12px;
-}
-
-.step-number {
-    background: linear-gradient(135deg, #f5bde6, #c6a0f6);
-    color: #1e2030;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 1.1rem;
-    flex-shrink: 0;
-}
-
-.step-content p {
-    margin: 0;
-    color: #b8c0e0;
-    line-height: 1.6;
-    font-size: 1rem;
-}
-
-.step-content a {
-    color: #7dc4e4;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.step-content a:hover {
-    text-decoration: underline;
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-    .container {
-        padding: 1rem;
-        max-width: 100%;
-    }
-    
-    .header h1 {
-        font-size: 2.5rem;
-    }
-    
-    .calculator-card {
-        padding: 2rem 1.5rem;
-        max-width: 100%;
-        margin: 0 auto 2rem auto;
-    }
-    
-    .input-section {
-        padding: 1.5rem;
-    }
-    
-    .course-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.5rem;
-    }
-    
-    .course-row input,
-    .course-row select {
-        width: 100%;
-    }
-    
-    .course-row label {
-        min-width: auto;
-        text-align: center;
-    }
-    
-    .step {
-        padding: 1rem;
-        gap: 0.8rem;
-    }
-    
-    .step-number {
-        width: 2rem;
-        height: 2rem;
-        font-size: 0.9rem;
-    }
-    
-    .step-content p {
-        font-size: 0.9rem;
+/* Touch screens keep :hover on the last thing tapped */
+@media (hover: hover) {
+    .bubble:hover span {
+        border-color: var(--ink);
     }
 }
 
-@media (max-width: 480px) {
-    .header h1 {
-        font-size: 2rem;
-    }
-    
-    .calculator-card {
-        padding: 1.5rem 1rem;
-    }
-    
-    .input-section {
-        padding: 1rem;
-    }
-    
-    .generate-btn, .calculate-btn {
-        padding: 0.8rem 1.5rem;
-        font-size: 1rem;
-    }
+.bubble:active span {
+    border-color: var(--ink);
+    background: var(--band);
 }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
+.bubble input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--on-ink);
 }
 
-/* Focus styles for accessibility */
-button:focus,
-input:focus,
-select:focus {
-    outline: 2px solid #8aadf4;
+.bubble input:focus-visible + span {
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
 }
 
-/* Selection styling */
-::selection {
-    background: rgba(138, 173, 244, 0.3);
-    color: #cad3f5;
+.points-key,
+.grade-select {
+    display: none;
+}
+
+.hint {
+    margin-top: 1rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.add {
+    min-height: 2.75rem;
+    margin-right: auto;
+    padding: 0 0.75rem;
+    border: 2px solid var(--print-line);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--print);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.target {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-items: end;
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
+}
+
+.target h2 {
+    grid-column: 1 / -1;
+}
+
+/* On its own, because a browser without :has() drops the whole rule */
+.target .field:has([aria-invalid='true']) {
+    grid-column: 1 / -1;
+}
+
+#target-result {
+    align-self: center;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+#target-result[data-reach='yes'] {
+    color: var(--good);
+}
+
+#target-result[data-reach='no'] {
+    color: var(--error);
+}
+
+.clear {
+    padding: 0.5rem 0;
+    min-height: 2.75rem;
+    border: 0;
+    background: none;
+    color: var(--print);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+/* Result: pinned to the bottom of a phone screen, beside the sheet on wide ones.
+   The only solid block of colour on the page, so it stands out from the sheet. */
+.result {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--print);
+    color: var(--paper);
+}
+
+.result h2 {
+    color: inherit;
+    font-size: 1.0625rem;
+}
+
+.digits {
+    grid-column: 1;
+    display: flex;
+    align-items: end;
+    gap: 0.25rem;
+    font-size: clamp(1.875rem, 10vw, 2.5rem);
+    font-weight: 750;
+    line-height: 1;
+}
+
+.digits b {
+    display: grid;
+    place-items: center;
+    width: 1.15em;
+    height: 1.4em;
+    border: 2px solid var(--print-line);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: inherit;
+}
+
+#status {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Notes */
+.notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.notes p {
+    max-width: 38rem;
+    margin-top: 0.5rem;
+}
+
+/* One row per letter, one cell per grade. The gaps show the background as grid lines. */
+.scale {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    max-width: 22rem;
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 2px solid var(--print-line);
+    background: var(--print-line);
+    list-style: none;
+    font-feature-settings: 'tnum';
+}
+
+.scale li {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--paper);
+}
+
+.scale li:nth-child(6n + 1),
+.scale li:nth-child(6n + 2),
+.scale li:nth-child(6n + 3) {
+    background: var(--band);
+}
+
+.scale li:last-child {
+    grid-column: 1 / -1;
+}
+
+.scale b {
+    width: 1.75rem;
+    color: var(--print);
+}
+
+footer {
+    margin-top: 3rem;
+}
+
+/* Phones: the sheet runs edge to edge, and each course is one row with a dropdown */
+@media screen and (max-width: 41.99rem) {
+    .page {
+        padding-top: 1rem;
+    }
+
+    header {
+        margin-bottom: 1rem;
+    }
+
+    .tagline {
+        margin-top: 0.25rem;
+        font-size: 1.0625rem;
+    }
+
+    .retake {
+        font-size: 0.9375rem;
+        line-height: 1.35;
+    }
+
+    .sheet,
+    .result {
+        margin-inline: -1rem;
+    }
+
+    .sheet {
+        border-inline: 0;
+        padding: 1rem 0.875rem;
+    }
+
+    .course {
+        margin-inline: -0.875rem;
+        padding: 0.5rem 0.875rem;
+    }
+
+    .course,
+    .points-key {
+        display: grid;
+        grid-template-columns: 4.75rem 3.5rem 1fr;
+        gap: 0.25rem 1rem;
+    }
+
+    .points-key {
+        padding-bottom: 0.25rem;
+        color: var(--print);
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .points-key span:nth-child(2) {
+        text-align: center;
+    }
+
+    .grade-select {
+        display: block;
+        width: 100%;
+    }
+
+    .bubbles,
+    .course-credit span,
+    .hint {
+        display: none;
+    }
+}
+
+@media (min-width: 62rem) {
+    .page {
+        padding: 3rem 2rem;
+    }
+
+    .calculator {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 17rem;
+        align-items: start;
+        gap: 1.5rem;
+    }
+
+    .sheet {
+        padding: 1.75rem 2rem;
+    }
+
+    .course,
+    .points-key {
+        display: grid;
+        grid-template-columns: 4.75rem 3.5rem 1fr;
+        gap: 0.25rem 1rem;
+        margin-inline: -2rem;
+        padding: 0.5rem 2rem;
+    }
+
+    .grade-head {
+        display: none;
+    }
+
+    .points-key {
+        padding-block: 0 0.25rem;
+        color: var(--print);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .course-credit span {
+        display: none;
+    }
+
+    .bubbles {
+        grid-column: auto;
+        gap: 0;
+    }
+
+    .bubble {
+        max-width: 2.125rem;
+    }
+
+    /* The row above the courses shows the points here */
+    .bubble small {
+        display: none;
+    }
+
+    /* Timing marks, as printed down the edge of a real OMR sheet */
+    .course {
+        position: relative;
+    }
+
+    .course::before {
+        content: '';
+        position: absolute;
+        left: 0.5rem;
+        width: 0.875rem;
+        height: 0.375rem;
+        background: var(--text);
+    }
+
+    .result {
+        top: 1.5rem;
+        bottom: auto;
+        display: block;
+        padding: 1.5rem;
+    }
+
+    .result h2 {
+        font-size: 1.375rem;
+    }
+
+    .digits {
+        margin: 0.75rem 0 1rem;
+        font-size: 3.25rem;
+    }
+
+    #status {
+        min-height: 6em;
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+
+    .notes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3rem;
+    }
+}
+
+/* Phones with the browser text size turned well up */
+@media (max-width: 19rem) {
+    .so-far,
+    .target,
+    .course,
+    .scale,
+    .result {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .points-key {
+        display: none;
+    }
+
+    .course-credit span {
+        display: inline;
+    }
+
+    .result {
+        position: static;
+    }
+
+    #status {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+/* A sideways phone has no room for a pinned bar */
+@media (max-height: 28rem) {
+    .result {
+        position: static;
+    }
+}
+
+@media (forced-colors: active) {
+    .bubble input:checked + span {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+}
+
+/* On paper: the filled sheet and its result, together */
+@media print {
+    :root {
+        color-scheme: light;
+    }
+
+    .retake,
+    .help,
+    .hint,
+    .actions,
+    .target,
+    .notes,
+    footer {
+        display: none;
+    }
+
+    /* Printers leave out backgrounds, which would lose the pale text */
+    .result {
+        position: static;
+        border: 2px solid var(--print);
+        background: none;
+        color: var(--text);
+        break-inside: avoid;
+    }
+
+    .course {
+        padding-block: 0.25rem;
+        break-inside: avoid;
+    }
+
+    .so-far {
+        margin-bottom: 1rem;
+    }
 }

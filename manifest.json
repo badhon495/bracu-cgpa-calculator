@@ -1,0 +1,33 @@
+{
+  "name": "BRACU CGPA Calculator",
+  "short_name": "BRACU CGPA Calc",
+  "description": "CGPA calculator for BRAC University students. Calculate your GPA, semester grades, and academic performance easily.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d3dbf3",
+  "theme_color": "#d3dbf3",
+  "icons": [
+    {
+      "src": "icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "lang": "en"
+}

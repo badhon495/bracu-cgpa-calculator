@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="favicon.svg" alt="" width="96" height="96">
+
 # BRACU CGPA Calculator
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
@@ -11,49 +13,44 @@ This is a modern, responsive CGPA calculator specifically designed for BRAC Univ
 
 ## Features
 
-- **Real-time CGPA Calculation**: Input your current CGPA, completed credits, and current semester courses to get your updated CGPA
-- **Responsive Design**: Works seamlessly across desktop, tablet, and mobile devices
-- **Flexible Course Management**: Support for custom credit hours per course
-- **Input Validation**: Comprehensive error handling and user feedback
-- **Clean & Optimized**: Fast loading with minimal code and no unnecessary animations
-- **Accessibility Features**: Support for reduced motion preferences and keyboard navigation
+- The CGPA updates as you fill in grades, with no button to press
+- Up to 10 courses, with credits you can change for each one
+- Shows the semester GPA and the CGPA before rounding
+- Tells you the semester GPA you need for a target CGPA
+- Works on phones and computers, in light and dark mode, and offline after the first visit
 
+Retakes and repeats are not supported. Use the [Extended CGPA Calculator](https://badhon495.github.io/should-i-retake/) for those.
+
+## Project Structure
+
+```
+bracu-cgpa-calculator/
+├── index.html     # The page
+├── style.css      # Styles
+├── script.js      # Calculator
+├── sw.js          # Offline support
+├── test.js        # Tests for the maths
+└── fonts/         # Anek Latin (SIL Open Font License)
+```
 
 ## Getting Started
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/yourusername/bracu-cgpa-calculator.git
-   ```
+```bash
+git clone https://github.com/badhon495/bracu-cgpa-calculator.git
+cd bracu-cgpa-calculator
+```
 
-2. **Navigate to the project directory**:
-   ```bash
-   cd bracu-cgpa-calculator
-   ```
+Open `index.html` in a browser. There is nothing to build or install.
 
-3. **Open in browser**:
-   - Simply open `index.html` in your web browser
-   - Or use a local server for better development experience
+Run the tests with `node test.js`.
 
 ## How to Use
 
-1. **Enter Current Academic Information**:
-   - Input your current CGPA
-   - Enter total credits completed before this semester
-   - Specify number of courses in current semester
-
-2. **Generate Course Fields**:
-   - Click "Generate Course Fields" to create input rows for each course
-   - Credits are auto-filled with 3 but can be customized
-
-3. **Fill Course Details**:
-   - Enter credits for each course (supports decimal values)
-   - Select achieved GPA from dropdown menu
-
-4. **Calculate New CGPA**:
-   - Click "Calculate New CGPA" to get your updated CGPA
-   - Result displays with 3 decimal precision
-
+1. Enter your current CGPA and credits earned, both beside "Cumulative" on your grade sheet. If you have an F you have not retaken, add the credits of that course. In your first semester, enter 0 credits.
+2. Choose how many courses you are taking.
+3. Change the credits of any course that is not 3.
+4. Fill in a grade for each course and read your new CGPA.
+5. To aim for a CGPA, enter it under "Reach a target". It shows the semester GPA you need.
 
 ## Contributing
 
