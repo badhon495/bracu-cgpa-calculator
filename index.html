@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-V8XF8E885L"></script>
     <script>
@@ -16,10 +15,8 @@
     <!-- SEO Meta Tags -->
     <title>BRACU CGPA Calculator – Fast &amp; Ad-Free Grade Calculator</title>
     <meta name="description" content="Free BRACU CGPA calculator for BRAC University students. Calculate your GPA, semester grades, and academic performance easily." />
-    <meta name="keywords" content="bracu cgpa calculator, brac university cgpa calculator, bracu cg calculator, cgpa calculator bracu, brac cgpa calculator, bracu gpa calculator, bracu calculator, bracu cgpa calculation, cgpa calculator brac, brac cg calculator, bracu grade calculator, bracu cgpa chart, bracu cgpa grading system, how to calculate cgpa bracu, brac university gpa calculator, bracu academic calculator" />
     <meta name="author" content="BRACU CGPA Calculator" />
     <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
     <meta name="msvalidate.01" content="f8c51f0c7c2448a6900e82aba6c98d94" />
     
     <!-- Open Graph Meta Tags -->
@@ -47,19 +44,15 @@
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#8bd5ca" />
-    <meta name="msapplication-TileColor" content="#8bd5ca" />
-    <meta name="msapplication-TileImage" content="https://badhon495.github.io/bracu-cgpa-calculator/apple-touch-icon.png" />
-    <meta name="msapplication-config" content="https://badhon495.github.io/bracu-cgpa-calculator/browserconfig.xml" />
-    <link rel="alternate" hreflang="en" href="https://badhon495.github.io/bracu-cgpa-calculator/" />
+    <meta name="theme-color" content="#d3dbf3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10142b" media="(prefers-color-scheme: dark)" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://badhon495.github.io/bracu-cgpa-calculator/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="https://badhon495.github.io/bracu-cgpa-calculator/favicon-16x16.png" sizes="16x16">
-    <link rel="shortcut icon" type="image/png" href="https://badhon495.github.io/bracu-cgpa-calculator/favicon-32x32.png">
-    <link rel="icon" type="image/x-icon" href="https://badhon495.github.io/bracu-cgpa-calculator/favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="https://badhon495.github.io/bracu-cgpa-calculator/favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://badhon495.github.io/bracu-cgpa-calculator/apple-touch-icon.png">
+    <!-- Favicon. Browsers keep icons for days, so raise ?v= when the logo changes -->
+    <link rel="icon" type="image/png" href="favicon-32x32.png?v=2" sizes="32x32">
+    <link rel="icon" type="image/png" href="favicon-16x16.png?v=2" sizes="16x16">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -98,335 +91,147 @@
     }
     </script>
 
-    <!-- Critical CSS to prevent FOUC -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-          Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        background: #24273a;
-        min-height: 100vh;
-        color: #cad3f5;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-
-      body.loaded {
-        opacity: 1;
-      }
-
-      .initial-loader {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: #24273a;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        color: #cad3f5;
-      }
-
-      .initial-loader.hidden {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-      }
-
-      .loader-content {
-        text-align: center;
-      }
-
-      .loader-spinner {
-        width: 40px;
-        height: 40px;
-        border: 4px solid rgba(202, 211, 245, 0.3);
-        border-left: 4px solid #cad3f5;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin: 1rem auto;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-    </style>
-
-    <!-- Preload fonts for better performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-      media="print" 
-      onload="this.media='all'; this.onload=null;"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="style.css" as="style" />
-    <link rel="preload" href="script.js" as="script" />
-
-    <!-- Custom Styles -->
+    <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
-    
-    <!-- Font loading script with timeout -->
-    <script>
-      (function() {
-        const FONT_TIMEOUT = 800;
-        let fontLoaded = false;
-        let timeoutExpired = false;
-        
-        const timeoutId = setTimeout(function() {
-          timeoutExpired = true;
-        }, FONT_TIMEOUT);
-        
-        if ('fonts' in document) {
-          Promise.race([
-            document.fonts.load('400 1em Inter'),
-            document.fonts.load('600 1em Inter')
-          ]).then(function() {
-            clearTimeout(timeoutId);
-            if (!timeoutExpired) {
-              fontLoaded = true;
-              document.body.classList.add('fonts-loaded');
-            }
-          }).catch(function() {
-            clearTimeout(timeoutId);
-          });
-        } else {
-          clearTimeout(timeoutId);
-        }
-      })();
-    </script>
+    <!-- Render-blocking so the course rows are there at first paint and nothing jumps -->
+    <script defer blocking="render" src="script.js"></script>
   </head>
   <body>
-    
-    <!-- Initial loading screen to prevent FOUC -->
-    <div class="initial-loader" id="initialLoader">
-      <div class="loader-content">
-        <h2>BRACU CGPA Calculator</h2>
-        <div class="loader-spinner"></div>
-        <p>Loading your CGPA calculator...</p>
-      </div>
-    </div>
-
-    <!-- Main Container -->
-    <div class="container" id="main-content">
-      <!-- Header Section -->
-      <header class="header">
-        <h1>BRACU CGPA Calculator</h1>
-        <p>Don't worry, everything will be fine!</p>
-        <div style="margin-top: 1.5rem">
-          <button
-            onclick="window.open('https://badhon495.github.io/should-i-retake/', '_blank')"
-            class="simple-calculator-btn"
-            aria-label="Open Extended CGPA Calculator"
-          >
-            Extended CGPA Calculator
-          </button>
-        </div>
+    <div class="page">
+      <header>
+        <h1><img src="favicon.svg" alt="" width="64" height="64" />BRACU CGPA Calculator</h1>
+        <p class="tagline">Don't worry, everything will be fine!</p>
+        <p class="retake">
+          Retaking or repeating a course? Use the
+          <a href="https://badhon495.github.io/should-i-retake/" target="_blank" rel="noopener">Extended CGPA Calculator</a>.
+        </p>
       </header>
 
-      <!-- Calculator Card -->
-      <div class="calculator-card">
-        <div class="calculator-container">
-          <!-- Current Academic Information -->
-          <div class="input-section">
-            <h2>Current Academic Status</h2>
-
-            <div class="form-group">
-              <label for="currentCgpa">Current CGPA</label>
-              <input
-                type="number"
-                id="currentCgpa"
-                placeholder="e.g. 3.25"
-                min="0"
-                max="4"
-                step="0.01"
-                aria-label="Enter your current CGPA from BRACU"
-                aria-describedby="cgpa-help"
-              />
+      <main>
+        <form id="calculator" class="calculator" autocomplete="off">
+          <div class="sheet">
+            <h2>Before this semester</h2>
+            <div class="so-far">
+              <div class="field">
+                <label for="currentCgpa">Current CGPA</label>
+                <input type="text" inputmode="decimal" id="currentCgpa" enterkeyhint="next" aria-describedby="cgpa-error" />
+                <p class="error" id="cgpa-error"></p>
+              </div>
+              <div class="field">
+                <label for="previousCredits">Credits earned</label>
+                <input type="text" inputmode="decimal" id="previousCredits" enterkeyhint="done" aria-describedby="credits-error credits-help" />
+                <p class="error" id="credits-error"></p>
+              </div>
+              <p class="help" id="credits-help">Credits earned is beside "Cumulative" on your grade sheet. If you have an F you have not retaken, add the credits of that course.</p>
             </div>
 
-            <div class="form-group">
-              <label for="previousCredits"
-                >Total Credits Completed (before this semester)</label
-              >
-              <input
-                type="number"
-                id="previousCredits"
-                placeholder="e.g. 12"
-                min="0"
-                aria-label="Enter total credits completed before this semester"
-                aria-describedby="credits-help"
-              />
+            <div class="semester-head">
+              <h2>This semester</h2>
+              <label>
+                Courses
+                <select id="numCourses">
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option selected>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option>9</option>
+                  <option>10</option>
+                </select>
+              </label>
             </div>
 
-            <div class="form-group">
-              <label for="numCourses">Number of Courses This Semester</label>
-              <input
-                type="number"
-                id="numCourses"
-                placeholder="e.g. 4"
-                min="0"
-                max="10"
-                aria-label="Enter number of courses this semester"
-                aria-describedby="courses-help"
-              />
-              <small id="courses-help" class="input-help">
-                💡 Course credits will be auto-filled with 3, but you can edit
-                them.
-              </small>
+            <div class="points-key" aria-hidden="true">
+              <span></span>
+              <span>Credits</span>
+              <span class="grade-head">Grade</span>
+              <div class="bubbles">
+                <span>4.0</span><span>4.0</span><span>3.7</span><span>3.3</span><span>3.0</span><span>2.7</span><span>2.3</span>
+                <span>2.0</span><span>1.7</span><span>1.3</span><span>1.0</span><span>0.7</span><span>0.0</span>
+              </div>
+            </div>
+            <div id="courses"></div>
+            <noscript><p class="error">Turn on JavaScript to use the calculator.</p></noscript>
+
+            <p class="hint">Filled the wrong grade? Choose it again to clear it.</p>
+            <div class="actions">
+              <button type="button" class="add" id="add">Add a course</button>
+              <button type="button" class="clear" id="undo" hidden>Undo</button>
+              <button type="reset" class="clear">Clear the sheet</button>
             </div>
 
-            <button id="generateCoursesButton" class="generate-btn" aria-label="Generate course input fields">
-              Generate Course Fields
-            </button>
+            <section class="target" aria-labelledby="target-heading">
+              <h2 id="target-heading">Reach a target</h2>
+              <div class="field">
+                <label for="targetCgpa">Target CGPA</label>
+                <input type="text" inputmode="decimal" id="targetCgpa" enterkeyhint="done" aria-describedby="target-error" />
+                <p class="error" id="target-error"></p>
+              </div>
+              <p id="target-result" role="status"></p>
+            </section>
           </div>
 
-          <!-- Loading Indicator -->
-          <div
-            id="loadingIndicator"
-            class="loading-section hidden"
-            aria-live="polite"
-            aria-label="Loading indicator"
-          >
-            <div class="loading-content">
-              <div class="spinner"></div>
-              Processing your courses...
-            </div>
-          </div>
+          <section class="result" aria-labelledby="result-heading">
+            <h2 id="result-heading">New CGPA</h2>
+            <div class="digits" id="digits" aria-hidden="true"><b></b>.<b></b><b></b></div>
+            <p id="status" role="status"><span id="spoken" class="visually-hidden"></span><span id="note">Fill in a grade to see your new CGPA.</span></p>
+          </section>
+        </form>
 
-          <!-- Semester Courses -->
-          <div
-            class="input-section hidden"
-            id="semesterCoursesSection"
-            role="region"
-            aria-labelledby="semester-courses-heading"
-          >
-            <h2 id="semester-courses-heading">Semester Courses</h2>
-            <div id="courseInputsContainer" role="group" aria-label="Course input fields"></div>
-            <button id="calculateButton" class="calculate-btn" aria-label="Calculate your new CGPA">
-              Calculate New CGPA
-            </button>
-          </div>
-
-          <div id="result" class="result-section hidden" role="region" aria-live="polite" aria-label="CGPA calculation result"></div>
-          <div
-            id="error-message"
-            class="error-message hidden"
-            role="alert"
-            aria-live="assertive"
-          ></div>
+        <div class="notes">
+          <section>
+            <h2>How BRACU rounds your CGPA</h2>
+            <p>
+              If the third decimal digit is 5 or more, the CGPA is rounded up. 3.895 becomes 3.90, and 3.894 stays 3.89.
+            </p>
+            <p>
+              The CGPA on your grade sheet is already rounded, so the result here can be 0.01 off.
+            </p>
+          </section>
+          <section>
+            <h2>BRAC University grade points</h2>
+            <ul class="scale">
+              <li><b>A+</b> 4.0</li>
+              <li><b>A</b> 4.0</li>
+              <li><b>A&minus;</b> 3.7</li>
+              <li><b>B+</b> 3.3</li>
+              <li><b>B</b> 3.0</li>
+              <li><b>B&minus;</b> 2.7</li>
+              <li><b>C+</b> 2.3</li>
+              <li><b>C</b> 2.0</li>
+              <li><b>C&minus;</b> 1.7</li>
+              <li><b>D+</b> 1.3</li>
+              <li><b>D</b> 1.0</li>
+              <li><b>D&minus;</b> 0.7</li>
+              <li><b>F</b> 0.0</li>
+            </ul>
+          </section>
+          <section>
+            <h2>How to calculate CGPA</h2>
+            <p>
+              Multiply each course's credits by its grade points and add them up. Add your current CGPA times your
+              credits earned, then divide by all the credits together. An F counts as 0 points, but its credits still
+              count. Most courses are 3 credits. If your thesis or project is 4, change the number beside that course.
+            </p>
+          </section>
         </div>
+      </main>
 
-        <!-- How to Use Section -->
-        <div class="how-to-use-card">
-          <h2>How to Use the BRACU CGPA Calculator?</h2>
-          <div class="steps-container">
-            <div class="step">
-              <span class="step-number">1</span>
-              <div class="step-content">
-                <p>
-                  <strong>Enter Your Current CGPA:</strong> Input your current CGPA from BRAC University. This BRACU CG calculator supports the standard 4.0 grading scale used by BRACU.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-number">2</span>
-              <div class="step-content">
-                <p>
-                  <strong>Add Course Credits:</strong> You can edit the credits for each course. If your thesis or project is worth 4 credits, simply change the credit field to 4. This BRACU calculator handles variable credit courses.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-number">3</span>
-              <div class="step-content">
-                <p>
-                  <strong>BRACU Grading System:</strong> The CGPA gets rounded up if the third decimal digit is 5 or more. For example, 3.895 becomes 3.90 according to BRAC University's grading system.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <span class="step-number">4</span>
-              <div class="step-content">
-                <p>
-                  <strong>Contribute to BRACU Community:</strong> Help improve this BRACU CGPA calculator! Visit our
-                  <a
-                    href="https://github.com/badhon495/BRACU-CGPA-Calculator"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >GitHub repository</a
-                  >
-                  to contribute and suggest improvements.
-                </p>
-              </div>
-            </div>
-              <div class="step">
-                <span class="step-number">5</span>
-                <div class="step-content">
-                  <p>
-                    <strong>Important Note for Retakes & Repeats:</strong> If you have multiple retake or repeat courses, this simple CGPA calculator may not provide an accurate result due to BRAC University's complex grading policies for repeated courses. For precise CGPA calculation, please use our <a href="https://badhon495.github.io/should-i-retake/" target="_blank" rel="noopener noreferrer">Extended CGPA Calculator</a> designed specifically for handling retakes and repeats. Ensure your academic performance is calculated correctly!
-                  </p>
-                </div>
-              </div>
-          </div>
-        </div>
-
-      </div><!-- /calculator-card -->
-    </div><!-- /container -->
-
-    <script defer src="script.js"></script>
-
-    <!-- Loading state management -->
-    <script>
-      function hideLoader() {
-        const loader = document.getElementById("initialLoader");
-        const body = document.body;
-
-        if (loader && body) {
-          loader.classList.add("hidden");
-          body.classList.add("loaded");
-        }
-      }
-
-      // Hide loader when DOM is ready
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () =>
-          setTimeout(hideLoader, 100)
-        );
-      } else {
-        setTimeout(hideLoader, 100);
-      }
-
-      // Fallback
-      window.addEventListener("load", hideLoader);
-      setTimeout(hideLoader, 2000);
-    </script>
+      <footer>
+        <p>
+          Found a mistake? Fix it or report it on
+          <a href="https://github.com/badhon495/bracu-cgpa-calculator" target="_blank" rel="noopener">GitHub</a>.
+        </p>
+      </footer>
+    </div>
 
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/bracu-cgpa-calculator/sw.js');
+          navigator.serviceWorker.register('sw.js');
         });
       }
     </script>
