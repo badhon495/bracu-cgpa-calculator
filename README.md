@@ -36,6 +36,8 @@ bracu-cgpa-calculator/
 ├── script.js      # Calculator
 ├── sw.js          # Offline support
 ├── test.js        # Tests for the maths
+├── sitemap.xml    # For search engines
+├── llms.txt       # Summary for AI assistants
 ├── fonts/         # Anek Latin (SIL Open Font License)
 └── plan.md        # Audit and open items
 ```

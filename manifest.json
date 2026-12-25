@@ -1,7 +1,7 @@
 {
   "name": "BRACU CGPA Calculator",
   "short_name": "BRACU CGPA Calc",
-  "description": "CGPA calculator for BRAC University students. Calculate your GPA, semester grades, and academic performance easily.",
+  "description": "Free BRACU CGPA calculator, no ads or sign-up. Fill in your grades to see your new CGPA, or find the semester GPA you need to reach a target.",
   "start_url": "/bracu-cgpa-calculator/",
   "scope": "/bracu-cgpa-calculator/",
   "display": "standalone",

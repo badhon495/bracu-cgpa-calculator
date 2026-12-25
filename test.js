@@ -51,6 +51,13 @@ assert.deepEqual(key, GRADES.map(([, points]) => points));
 const scale = [...html.matchAll(/<li><b>(.+?)<\/b> (\d\.\d)<\/li>/g)].map(([, g, p]) => [g.replace('&minus;', '-'), Number(p)]);
 assert.deepEqual(scale, GRADES);
 assert.equal(html.match(/<option/g).length, MAX_COURSES);
+const llms = fs.readFileSync(`${__dirname}/llms.txt`, 'utf8').match(/Grade points: (.*)/)[1];
+assert.equal(llms, GRADES.map(([letter, points]) => `${letter} ${points.toFixed(1)}`).join(', '));
+// Search engines and link previews drop broken markup without an error
+JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+const description = html.match(/<meta name="description" content="(.*?)"/)[1];
+assert.equal(html.split(description).length - 1, 4); // description, Open Graph, Twitter, JSON-LD
+assert.equal(roundCgpa(totals([{ credits: 60, points: 3.5 }, { credits: 12, points: 3.7 }]).gpa), '3.53'); // example on the page
 
 // One missing file stops offline support from installing, without any error on the page
 const files = fs.readFileSync(`${__dirname}/sw.js`, 'utf8').match(/ASSETS = \[(.*?)\]/s)[1].match(/[^' ,]+\.\w+/g);

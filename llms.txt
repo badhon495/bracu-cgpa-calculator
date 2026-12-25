@@ -1,0 +1,15 @@
+# BRACU CGPA Calculator
+
+> Free BRACU CGPA calculator, no ads or sign-up. Fill in your grades to see your new CGPA, or find the semester GPA you need to reach a target. For BRAC University (BRACU) students in Bangladesh. Not run by the university.
+
+- Grade points: A+ 4.0, A 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, D- 0.7, F 0.0
+- New CGPA = (current CGPA x credits earned + sum of course credits x grade points) / all credits
+- An F counts as 0 points, but its credits still count
+- Rounding: if the third decimal digit is 5 or more, the CGPA is rounded up. 3.895 becomes 3.90, 3.894 stays 3.89
+- Retakes and repeats are not supported here. Use the Extended CGPA Calculator
+
+## Links
+
+- [BRACU CGPA Calculator](https://badhon495.github.io/bracu-cgpa-calculator/): the calculator, up to 10 courses
+- [Extended CGPA Calculator](https://badhon495.github.io/should-i-retake/): for retakes and repeats
+- [Source code](https://github.com/badhon495/bracu-cgpa-calculator): MIT License
